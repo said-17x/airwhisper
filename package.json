@@ -1,0 +1,19 @@
+{
+  "name": "airwhisper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Send encrypted messages between phones with sound or QR codes. No internet, no Bluetooth, no account.",
+  "license": "MIT",
+  "author": "Mohamad Said Sazid",
+  "type": "module",
+  "scripts": {
+    "start": "node test/serve.mjs",
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}

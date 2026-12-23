@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The browser itself refuses to connect anywhere else, so a message can only leave as sound or as a picture on the screen. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>airwhisper: messages through the air</title>
+<meta name="description" content="Send encrypted messages between phones with sound or QR codes. No internet, no Bluetooth, no account.">
+<meta property="og:title" content="Messages through the air">
+<meta property="og:description" content="Send encrypted messages between phones with sound or QR codes. No internet, no Bluetooth, no account.">
+<meta property="og:image" content="https://said-17x.github.io/airwhisper/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>airwhisper</h1>
+    <p>Send a message to a nearby phone with sound or a QR code. No internet needed.</p>
+  </header>
+
+  <section id="ears" aria-labelledby="hearing">
+    <canvas id="wave" hidden width="1200" height="120" aria-hidden="true"></canvas>
+    <p id="hearing" role="status">Not listening.</p>
+    <div class="row">
+      <button type="button" id="listen">Listen</button>
+      <button type="button" id="scan">Scan a QR code</button>
+    </div>
+  </section>
+
+  <ol id="messages" aria-live="polite" aria-label="Messages"></ol>
+
+  <form id="write">
+    <label for="text">Message</label>
+    <textarea id="text" rows="3" maxlength="1200" required></textarea>
+    <p id="room"></p>
+    <label for="password">Shared password</label>
+    <div class="row field"><input id="password" type="password" autocomplete="off" spellcheck="false"><button type="button" id="peek" aria-pressed="false">Show</button></div>
+    <p id="safety"></p>
+    <div class="row">
+      <button type="submit" id="play" class="main">Play as sound</button>
+      <button type="button" id="code">Show QR code</button>
+    </div>
+  </form>
+
+  <details>
+    <summary>Tips</summary>
+    <ul>
+      <li>Open this page once with internet. After that it opens without it.</li>
+      <li>Both people type the same password. Agree on it in person, and use a few random words.</li>
+      <li>For sound, turn the volume up and hold the phones within a metre or two.</li>
+      <li>Anyone nearby can hear that something is being sent. Without the password they cannot read it.</li>
+    </ul>
+  </details>
+  <footer><a href="https://github.com/said-17x/airwhisper">Code and how it works</a></footer>
+</main>
+
+<dialog id="codeBox" aria-label="QR code"><canvas id="qr"></canvas><p>Let the other phone scan this.</p><button type="button" value="close">Close</button></dialog>
+<dialog id="scanBox" aria-label="Scan a QR code"><video id="video" playsinline muted></video><p id="scanSays">Point the camera at the code.</p><button type="button" value="close">Close</button></dialog>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
